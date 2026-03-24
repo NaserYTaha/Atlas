@@ -1,0 +1,411 @@
+<sdf version='1.11'>
+  <model name='view_robot_pkg'>
+    <link name='base_link'>
+      <inertial>
+        <pose>0.0309024090572417 -0.000160150774478091 0.23463085374877701 0 0 0</pose>
+        <mass>6.3167315579919796</mass>
+        <inertia>
+          <ixx>0.22035167752457899</ixx>
+          <ixy>3.7598758171674491e-05</ixy>
+          <ixz>-0.00015779983814455389</ixz>
+          <iyy>0.29206156229529401</iyy>
+          <iyz>1.8905844844925599e-05</iyz>
+          <izz>0.36454885756356598</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_link_fixed_joint_lump__Chassis_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/Chassis_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_link_fixed_joint_lump__Lidar_Link_collision_1'>
+        <pose>0.26325999999999999 0 0.65159999999999996 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/Lidar_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='base_link_fixed_joint_lump__Chassis_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/Chassis_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941176474 0.941176474 0.941176474 1</diffuse>
+          <ambient>0.941176474 0.941176474 0.941176474 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__Lidar_Link_visual_1'>
+        <pose>0.26325999999999999 0 0.65159999999999996 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/Lidar_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+
+    </link>
+
+    <!-- ================= LIDAR SENSOR ================= -->
+    <link name="lidar_link">
+      <pose>0.26326 0 0.6516 0 0 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-6</ixx>
+          <iyy>1e-6</iyy>
+          <izz>1e-6</izz>
+        </inertia>
+      </inertial>
+
+      <sensor name="lidar" type="gpu_lidar">
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>10</update_rate>
+        <topic>/scan</topic>
+
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.15</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+    </joint>
+
+
+    <!-- ================= IMU SENSOR ================= -->
+    <link name="imu_link">
+      <pose>0 0 0.1 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00001</iyy>
+          <iyz>0</iyz>
+          <izz>0.00001</izz>
+        </inertia>
+      </inertial>
+      <sensor name="imu_sensor" type="imu">
+        <topic>/imu</topic>
+        <update_rate>100</update_rate>
+        <always_on>true</always_on>
+        <imu/>
+      </sensor>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_link</child>
+    </joint>
+
+    <joint name='LBW_Joint' type='revolute'>
+      <pose relative_to='base_link'>-0.14999999999999999 0.186 0.0138 1.5708 -4.2351647362715017e-22 -3.1415853071795872</pose>
+      <parent>base_link</parent>
+      <child>LBW_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='LBW_Link'>
+      <pose relative_to='LBW_Joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-5.3332999999999999e-08 -2.2186000000000001e-08 0.0046882 0 0 0</pose>
+        <mass>0.092739000000000002</mass>
+        <inertia>
+          <ixx>0.00014159</ixx>
+          <ixy>-3.6302999999999999e-10</ixy>
+          <ixz>-8.2799000000000005e-11</ixz>
+          <iyy>0.00014159</iyy>
+          <iyz>-3.8468e-11</iyz>
+          <izz>0.00022526999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='LBW_Link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/LBW_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='LBW_Link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/LBW_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='LFW_Joint' type='revolute'>
+      <pose relative_to='base_link'>0.14999999999999999 0.186 0.0138 -1.5708 0 0</pose>
+      <parent>base_link</parent>
+      <child>LFW_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='LFW_Link'>
+      <pose relative_to='LFW_Joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>5.3331999999999997e-08 2.2186000000000001e-08 0.0046882 0 0 0</pose>
+        <mass>0.092739000000000002</mass>
+        <inertia>
+          <ixx>0.00014159</ixx>
+          <ixy>-3.6302999999999999e-10</ixy>
+          <ixz>8.2799000000000005e-11</ixz>
+          <iyy>0.00014159</iyy>
+          <iyz>3.8468e-11</iyz>
+          <izz>0.00022526999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='LFW_Link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/LFW_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='LFW_Link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/LFW_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='RBW_Joint' type='revolute'>
+      <pose relative_to='base_link'>-0.14999999999999999 -0.186 0.0138 1.5708 0 0</pose>
+      <parent>base_link</parent>
+      <child>RBW_Link</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RBW_Link'>
+      <pose relative_to='RBW_Joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-5.3331999999999997e-08 -2.2186000000000001e-08 0.0046882 0 0 0</pose>
+        <mass>0.092739000000000002</mass>
+        <inertia>
+          <ixx>0.00014159</ixx>
+          <ixy>-3.6302999999999999e-10</ixy>
+          <ixz>-8.2799000000000005e-11</ixz>
+          <iyy>0.00014159</iyy>
+          <iyz>-3.8468e-11</iyz>
+          <izz>0.00022526999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='RBW_Link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/RBW_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='RBW_Link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/RBW_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='RFW_Joint' type='revolute'>
+      <pose relative_to='base_link'>0.14999999999999999 -0.186 0.0138 1.5708 0 0</pose>
+      <parent>base_link</parent>
+      <child>RFW_Link</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RFW_Link'>
+      <pose relative_to='RFW_Joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-5.3331999999999997e-08 -2.2186000000000001e-08 0.0046882 0 0 0</pose>
+        <mass>0.092739000000000002</mass>
+        <inertia>
+          <ixx>0.00014159</ixx>
+          <ixy>-3.6302999999999999e-10</ixy>
+          <ixz>-8.2799000000000005e-11</ixz>
+          <iyy>0.00014159</iyy>
+          <iyz>-3.8468e-11</iyz>
+          <izz>0.00022526999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='RFW_Link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/RFW_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='RFW_Link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://home/abed/robot_ws/src/robot_description/meshes/RFW_Link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <frame name='Lidar_Joint' attached_to='Chassis_link'>
+      <pose>0.26325999999999999 0 0.65159999999999996 0 0 0</pose>
+    </frame>
+    <frame name='Lidar_Link' attached_to='Lidar_Joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='chassis_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Chassis_link' attached_to='chassis_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <topic>/cmd_vel</topic>
+
+      <!-- Skid-steer: all four wheels, right axes flipped to 0 0 -1 -->
+      <left_joint>LFW_Joint</left_joint>
+      <left_joint>LBW_Joint</left_joint>
+      <right_joint>RFW_Joint</right_joint>
+      <right_joint>RBW_Joint</right_joint>
+
+      <!-- Geometry calculated from SDF joint positions -->
+      <!-- Left Y=+0.186, Right Y=-0.186 → separation = 0.372 -->
+      <!-- Front X=+0.15, Rear X=-0.15 → wheel_base = 0.30 -->
+      <wheel_separation>0.372</wheel_separation>
+      <wheel_radius>0.0625</wheel_radius>
+      <wheel_base>0.30</wheel_base>
+
+      <!-- Velocity and acceleration limits -->
+      <max_linear_velocity>1.0</max_linear_velocity>
+      <min_linear_velocity>-1.0</min_linear_velocity>
+      <max_angular_velocity>2.0</max_angular_velocity>
+      <min_angular_velocity>-2.0</min_angular_velocity>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <min_angular_acceleration>-2.0</min_angular_acceleration>
+
+      <!-- Odometry -->
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <publish_tf>false</publish_tf>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>LFW_Joint</joint_name>
+      <joint_name>LBW_Joint</joint_name>
+      <joint_name>RFW_Joint</joint_name>
+      <joint_name>RBW_Joint</joint_name>
+    </plugin>
+    
+  </model>
+</sdf>
